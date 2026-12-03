@@ -34,7 +34,7 @@ _template/
 
 ## Canonical home
 
-The master copy of this template is `OHDSI/60_MINUTE_PROJECTS/_TEMPLATE` (the clinical AI cookiecutter template) on Max's laptop. Every new project is generated from it once you commit to building one. This GitHub branch is a staging copy; changes flow into `_TEMPLATE` with the add-only sync kit, never by overwriting. Files here contain no `{{`, `{%` or `{#`, so cookiecutter copies them unchanged.
+The master copy of this template is `OHDSI/60_MINUTE_PROJECTS/_TEMPLATE` (the clinical AI cookiecutter template) on Max's laptop. Every new project is generated from it once you commit to building one. This GitHub branch is a staging copy; changes flow into `_TEMPLATE` with the add-only sync kit, never by overwriting. Files here contain no Jinja markers (double curly braces, or a curly brace followed by a percent or hash sign), so cookiecutter copies them unchanged.
 
 ## Order of work for a new project
 
