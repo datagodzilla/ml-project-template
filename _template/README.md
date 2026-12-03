@@ -32,6 +32,10 @@ _template/
     └── white-paper/                    WHITE_PAPER_TEMPLATE.md + drafts
 ```
 
+## Canonical home
+
+The master copy of this template is `OHDSI/60_MINUTE_PROJECTS/_TEMPLATE` (the clinical AI cookiecutter template) on Max's laptop. Every new project is generated from it once you commit to building one. This GitHub branch is a staging copy; changes flow into `_TEMPLATE` with the add-only sync kit, never by overwriting. Files here contain no `{{`, `{%` or `{#`, so cookiecutter copies them unchanged.
+
 ## Order of work for a new project
 
 1. **Plan:** fill `PROJECT_PLAN` first, starting with the Deliverables table, so every phase builds toward it.

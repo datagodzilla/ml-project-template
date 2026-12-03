@@ -71,6 +71,23 @@ def eval_summary() -> dict | None:
     return out
 
 
+CSS = """:root{--ink:#14202B;--paper:#F7F6F2;--amber:#F5C451;--cobalt:#2F5BD3;--muted:#4B5563;--rule:#D9D6CE;--card:#FFFFFF}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ink:#EDEBE6;--paper:#14202B;--muted:#B8C2CC;--rule:#33424F;--card:#1B2A37}}
+:root[data-theme="dark"]{--ink:#EDEBE6;--paper:#14202B;--muted:#B8C2CC;--rule:#33424F;--card:#1B2A37}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+main{max-width:960px;margin:0 auto;padding:32px 16px 64px}
+h1{font:500 36px/1.1 Newsreader,Georgia,serif;margin:0 0 8px} h2{font-size:20px;margin:32px 0 12px} h3{font-size:16px;margin:0}
+.muted{color:var(--muted)} code{font-family:'JetBrains Mono',monospace;font-size:13px}
+.overall .bar,.phase .bar{height:10px;background:var(--rule);border-radius:5px;overflow:hidden;margin:8px 0}
+.bar div{height:100%;background:var(--cobalt)}
+.phase{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:14px 16px;margin:10px 0}
+.ph{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap} .pct{color:var(--muted);font-size:14px}
+ul{margin:6px 0 0 18px;padding:0} li{font-size:14px}
+.table{overflow-x:auto} table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;border-bottom:1px solid var(--rule);padding:6px 8px;vertical-align:top}
+"""
+
+
 def _esc(text: str) -> str:
     """Escape HTML, then show `inline code` from the plan as <code>."""
     return re.sub(r"`([^`]+)`", r"<code>\1</code>", html.escape(text))
@@ -117,21 +134,7 @@ def render(plan_text: str) -> str:
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} Summary</title>
 <style>
-:root{{--ink:#14202B;--paper:#F7F6F2;--amber:#F5C451;--cobalt:#2F5BD3;--muted:#4B5563;--rule:#D9D6CE;--card:#FFFFFF}}
-@media (prefers-color-scheme: dark){{:root:not([data-theme="light"]){{--ink:#EDEBE6;--paper:#14202B;--muted:#B8C2CC;--rule:#33424F;--card:#1B2A37}}}}
-:root[data-theme="dark"]{{--ink:#EDEBE6;--paper:#14202B;--muted:#B8C2CC;--rule:#33424F;--card:#1B2A37}}
-body{{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}}
-main{{max-width:960px;margin:0 auto;padding:32px 16px 64px}}
-h1{{font:500 36px/1.1 Newsreader,Georgia,serif;margin:0 0 8px}} h2{{font-size:20px;margin:32px 0 12px}} h3{{font-size:16px;margin:0}}
-.muted{{color:var(--muted)}} code{{font-family:'JetBrains Mono',monospace;font-size:13px}}
-.overall .bar,.phase .bar{{height:10px;background:var(--rule);border-radius:5px;overflow:hidden;margin:8px 0}}
-.bar div{{height:100%;background:var(--cobalt)}}
-.phase{{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:14px 16px;margin:10px 0}}
-.ph{{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}} .pct{{color:var(--muted);font-size:14px}}
-ul{{margin:6px 0 0 18px;padding:0}} li{{font-size:14px}}
-.table{{overflow-x:auto}} table{{border-collapse:collapse;width:100%;font-size:14px}}
-th,td{{text-align:left;border-bottom:1px solid var(--rule);padding:6px 8px;vertical-align:top}}
-</style></head><body><main>
+{CSS}</style></head><body><main>
 <h1>{title} project summary</h1>
 <p class="muted">Generated from <code>docs/PROJECT_PLAN.md</code> (sha {sha}) by <code>scripts/sync_summary.py</code>. Do not edit by hand.</p>
 <div class="overall"><strong>{done} of {total} planned tasks complete</strong>
