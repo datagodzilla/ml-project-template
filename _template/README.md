@@ -19,6 +19,7 @@ _template/
 │   └── phases/README.md                documentation-as-you-build: PROGRESS.md and PHASE_REPORT.md per phase
 ├── CLAUDE_TEMPLATE.md                  rename to CLAUDE.md: project rules for Claude Code
 ├── .claude/settings.json               deny rules + Stop hook that syncs the project summary
+├── tests/test_traceability.py         spec gate: fails if a built requirement has no tagged test
 ├── scripts/sync_summary.py             builds docs/project_summary.html from the plan (--check for CI)
 ├── CHANGELOG_TEMPLATE.md               rename to CHANGELOG.md
 ├── .env.example                        empty keys to copy to .env
@@ -40,7 +41,7 @@ _template/
 
 ## Way of working
 
-Spec-driven and test-driven: the project plan is the spec; every requirement and guardrail gets a test or eval before it's built; evals and guardrail checks run in CI like unit tests; each phase ends with a review of the traceability matrix against the spec. See Part B of the plan template.
+Spec-driven and test-driven: the project plan is the spec; tag each test with `@pytest.mark.req("FR-01")` and register the marker (`markers = ["req(*ids): ..."]` in pytest config), and `tests/test_traceability.py` fails CI when a built requirement has no test; every requirement and guardrail gets a test or eval before it's built; evals and guardrail checks run in CI like unit tests; each phase ends with a review of the traceability matrix against the spec. See Part B of the plan template.
 
 ## Rules that apply to every document
 
