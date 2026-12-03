@@ -25,3 +25,8 @@ This repo demonstrates how to design an ML project that is **maintainable, repro
 
 ## Project Structure
 ![ML Project Structure](./images/project_structure.png)
+
+
+## Clinical AI project template (`_template/`)
+
+A reusable set of planning, design, governance and marketing documents for clinical AI projects built on Anthropic's Claude tooling: project plan and spec, detailed design spec, design one-pager, stakeholder brief, user manual, eval report, data and model cards, runbook, ADRs, changelog, a marketing folder, and a generated project summary kept in sync as the build progresses. See `_template/README.md`. Worked example: Note2Concept.

@@ -1,0 +1,21 @@
+# Secrets
+.env
+.env.local
+# Python
+__pycache__/
+*.pyc
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+# Outputs
+runs/
+audit.jsonl
+*.log
+# Notebooks
+.ipynb_checkpoints/
+# Node / Next.js
+node_modules/
+.next/
+# OS
+.DS_Store
