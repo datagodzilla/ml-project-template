@@ -5,6 +5,7 @@ Clinical AI project template, built Anthropic-first with the Claude Certified Ar
 ```
 _template/
 ├── docs/
+│   ├── CLINICAL_AI_ARCHITECT_BEST_PRACTICES.md  the ten rules and practices every project follows (keep, don't rename)
 │   ├── PROJECT_PLAN_TEMPLATE.md        single plan + spec: deliverables first, phases, open questions
 │   ├── DETAILED_DESIGN_SPEC_TEMPLATE.md framework choice, Anthropic features, guardrails, PII, secrets, evals, cost, UI, deployment
 │   ├── DESIGN_ONE_PAGER_TEMPLATE.md    technical design on one page
